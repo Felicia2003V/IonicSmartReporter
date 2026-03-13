@@ -1,0 +1,44 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Home</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <h2>Welcome to Ionic Smart Reporter</h2>
+
+  <ion-item>
+    <ion-label position="stacked">Title</ion-label>
+    <ion-input [(ngModel)]="title"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Description</ion-label>
+    <ion-textarea [(ngModel)]="description"></ion-textarea>
+  </ion-item>
+
+  <ion-button expand="full" (click)="getLocation()">
+    Get Location
+  </ion-button>
+
+  <p *ngIf="location">
+    Latitude: {{ location.lat }} <br />
+    Longitude: {{ location.lng }}
+  </p>
+
+  <ion-button expand="full" (click)="takePhoto()">
+    Take Photo
+  </ion-button>
+
+  <img *ngIf="photo" [src]="photo" alt="Captured photo" style="margin-top: 10px; max-width: 100%;" />
+
+  <ion-button expand="full" class="ion-margin-top" (click)="saveReport()">
+    Save Report
+  </ion-button>
+
+  <ion-button expand="full" color="medium" class="ion-margin-top" (click)="logout()">
+    Logout
+  </ion-button>
+
+  <p>{{ message }}</p>
+</ion-content>
